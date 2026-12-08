@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IELTS Lab — Cambridge English Practice Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<title>IELTS Reading Lab — Academic Reading 7.5+</title>
 <style>
   :root{
     --coral:#FF6B6B;
@@ -25,7 +22,7 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Plus Jakarta Sans',sans-serif;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     background:var(--paper);
     color:var(--ink);
     overflow-x:hidden;
@@ -66,7 +63,7 @@
     margin-bottom:32px;
   }
   .logo{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-weight:900;
     font-size:24px;
     letter-spacing:-.02em;
@@ -154,7 +151,7 @@
     margin-bottom:18px;
   }
   .hero-title{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-size:clamp(32px,5vw,52px);
     font-weight:900;
     line-height:1;
@@ -226,7 +223,7 @@
     position:relative;
   }
   .score-num{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-size:80px;
     font-weight:900;
     line-height:.9;
@@ -240,10 +237,10 @@
   .skill-bar-name{width:64px;}
   .skill-bar-track{flex:1;height:8px;background:rgba(255,248,240,.15);border-radius:4px;overflow:hidden;}
   .skill-bar-fill{height:100%;border-radius:4px;transition:width 1s ease-out;}
-  .skill-bar-val{width:30px;text-align:right;font-family:'JetBrains Mono',monospace;}
+  .skill-bar-val{width:30px;text-align:right;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
   /* SECTION TITLE */
   .section-title{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-size:32px;
     font-weight:800;
     letter-spacing:-.02em;
@@ -260,9 +257,10 @@
   }
   .section-sub{font-size:14px;font-weight:500;color:var(--ink);opacity:.6;margin-left:auto;}
   /* MODULES GRID */
+  .module-heading{font-size:1rem; margin:24px 0 12px; font-weight:800;}
   .modules{
     display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
     gap:20px;
   }
   .module{
@@ -293,7 +291,7 @@
     font-size:22px;
     margin-bottom:14px;
     font-weight:900;
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
   }
   .module-tag{
     position:absolute;
@@ -308,7 +306,7 @@
     border-radius:6px;
   }
   .module-name{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-size:22px;
     font-weight:800;
     margin-bottom:6px;
@@ -325,7 +323,7 @@
   .module-stat{
     font-size:12px;
     font-weight:600;
-    font-family:'JetBrains Mono',monospace;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
     display:flex;align-items:center;gap:6px;
     padding-top:12px;
     border-top:2px dashed rgba(26,27,58,.2);
@@ -362,7 +360,7 @@
     display:flex;justify-content:space-between;align-items:center;
     margin-bottom:24px;flex-wrap:wrap;gap:12px;
   }
-  .plan-title{font-family:'Fraunces',serif;font-size:24px;font-weight:800;}
+  .plan-title{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:800;}
   .plan-title span{color:var(--sunshine);}
   .week-grid{
     display:grid;
@@ -384,7 +382,7 @@
   .day.done{background:var(--mint);color:var(--ink);border-color:var(--mint);}
   .day-name{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.7;}
   .day.today .day-name,.day.done .day-name{opacity:1;}
-  .day-num{font-family:'Fraunces',serif;font-size:22px;font-weight:800;margin:4px 0;}
+  .day-num{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:800;margin:4px 0;}
   .day-task{font-size:10px;font-weight:600;opacity:.8;line-height:1.3;}
   /* QUOTE */
   .quote-card{
@@ -398,7 +396,7 @@
     text-align:center;
   }
   .quote-mark{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-size:120px;
     font-weight:900;
     line-height:.5;
@@ -407,7 +405,7 @@
     top:30px;left:30px;
   }
   .quote-text{
-    font-family:'Fraunces',serif;
+    font-family:Georgia,'Times New Roman',serif;
     font-style:italic;
     font-size:clamp(18px,2.5vw,26px);
     font-weight:600;
@@ -432,8 +430,8 @@
   .delay-3{animation-delay:.3s;}
   .delay-4{animation-delay:.4s;}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="beta.css"></head>
+<body><a class="skip-content" href="#mainContent">Bỏ qua điều hướng, đến nội dung</a>
 <div class="wrap">
 
   <!-- NAVBAR -->
@@ -443,187 +441,79 @@
       <span>IELTS<em style="color:var(--sunshine);font-style:italic;">.lab</em></span>
     </div>
     <div class="nav-links">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#modules">Modules</a>
-      <a href="#plan">Plan</a>
-      <a href="#resources">Resources</a>
+      <a href="#dashboard">Trang chủ</a>
+      <a href="#modules">Khu vực học</a>
+      <a href="#plan">Lộ trình</a>
+      <a href="#resources">Nguồn chính thức</a>
     </div>
-    <div class="streak-badge">🔥 <span id="streak">0</span> day streak</div>
-  </nav>
+    <div class="streak-badge">🔥 <span id="streak">0</span> ngày truy cập liên tiếp</div>
+  </nav><div id="mainContent" class="skip-target" tabindex="-1">Nội dung chính</div>
 
+  <p id="storageNotice" role="status" hidden>Trình duyệt không cho lưu tiến độ. Hãy bật lưu trữ trang web trước khi học; sao lưu dữ liệu định kỳ.</p>
   <!-- HERO -->
   <section class="hero" id="dashboard">
     <div class="hero-main fade-in delay-1">
-      <span class="greeting">👋 Welcome to IELTS Lab</span>
+      <span class="greeting">IELTS READING LAB · v0.5.0 RC30 · BETA</span>
       <h1 class="hero-title">Hành trình<br>chinh phục <em>IELTS</em><br>bắt đầu hôm nay.</h1>
-      <p class="hero-sub">Luyện tập theo bộ Cambridge English IELTS 10–19 với lộ trình cá nhân hóa, từ Listening đến Speaking — tất cả trong một nơi.</p>
+      <p class="hero-sub">Tập trung IELTS Academic Reading mục tiêu 7.5+. Thư viện mới có nguồn tham khảo và kho mô phỏng cũ được tách riêng; không phải đề Cambridge chính thức.</p>
       <div class="cta-row">
-        <a href="#modules" class="btn btn-primary">Bắt đầu học →</a>
-        <a href="#plan" class="btn btn-secondary">Xem lộ trình</a>
+        <a href="plan.html" class="btn btn-primary">Kiểm tra đầu vào →</a>
+        <a href="library.html" class="btn btn-secondary">Luyện Reading</a>
       </div>
     </div>
 
     <div class="score-card fade-in delay-2">
-      <div class="score-label">Estimated Band</div>
-      <div class="score-num">--<span>.--</span></div>
-      <div class="score-meta">Hoàn thành mock test đầu tiên để xem band ước tính</div>
-      <div class="skill-bars">
-        <div class="skill-bar">
-          <span class="skill-bar-name">Listening</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%;background:var(--mint);"></div></div>
-          <span class="skill-bar-val">--</span>
-        </div>
-        <div class="skill-bar">
-          <span class="skill-bar-name">Reading</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%;background:var(--sky);"></div></div>
-          <span class="skill-bar-val">--</span>
-        </div>
-        <div class="skill-bar">
-          <span class="skill-bar-name">Writing</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%;background:var(--hotpink);"></div></div>
-          <span class="skill-bar-val">--</span>
-        </div>
-        <div class="skill-bar">
-          <span class="skill-bar-name">Speaking</span>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:0%;background:var(--coral);"></div></div>
-          <span class="skill-bar-val">--</span>
-        </div>
-      </div>
+      <div class="score-label">Mục tiêu Reading</div>
+      <div class="score-num">7<span>.5+</span></div>
+      <div class="score-meta">Mục tiêu học tập, không phải band hiện tại</div>
+      <p class="score-meta">Đánh giá band bằng tài liệu xác thực. Kết quả luyện trên web chỉ hiển thị số câu đúng và tỷ lệ đúng.</p>
     </div>
   </section>
 
   <!-- MODULES -->
   <h2 class="section-title fade-in delay-3" id="modules">
-    Modules
-    <span class="section-sub">10 khu vực học · click để mở</span>
+    Khu vực học
+    <span class="section-sub">13 khu vực đang hoạt động</span>
   </h2>
 
-  <div class="modules fade-in delay-3">
-
-    <a href="listening.html" class="module m-listening">
-      <span class="module-tag">Skill</span>
-      <div class="module-icon">L</div>
-      <div class="module-name">Listening</div>
-      <div class="module-desc">40 tests từ Cambridge 10–19. Audio + transcript + chấm điểm tự động theo band.</div>
-      <div class="module-stat">0 / 40 tests <span class="arrow">→</span></div>
-    </a>
-
-    <a href="reading.html" class="module m-reading">
-      <span class="module-tag">Skill</span>
+<div class="plan-strip"><div class="plan-header"><div class="plan-title">Mới bắt đầu? <span>Học theo 3 bước</span></div></div><p>1. <a href="plan.html#baseline">Kiểm tra đầu vào</a> bằng đề xác thực đủ 40 câu trong 60 phút. Nếu chưa có kết quả, vẫn có thể luyện bài trước.</p><p>2. Mỗi ngày mở <a href="plan.html#todayFlow">Hôm nay nên học gì?</a> để ôn câu sai, từ đến hạn và luyện bài mới.</p><p>3. Định kỳ làm đề xác thực chưa từng xem đáp án để đo tiến bộ; dùng Mock Test để tập quản lý thời gian, không quy đổi điểm mô phỏng thành band.</p><p>Tiến độ chỉ lưu trong trình duyệt hiện tại. <a href="backup.html">Sao lưu định kỳ</a> trước khi đổi thiết bị hoặc xóa dữ liệu trình duyệt.</p></div>
+<h3 class="module-heading">01 · Bắt đầu và luyện đề</h3>
+<div class="modules">
+<a href="plan.html" class="module m-reading"><span class="module-tag">Start</span><div class="module-icon">P</div><div class="module-name">Study Plan</div><div class="module-desc">Kiểm tra đầu vào, lịch học 7 ngày, điểm yếu và lịch ôn.</div><div class="module-stat">Mục tiêu 7.5–8.0 <span class="arrow">→</span></div></a>
+<a href="library.html" class="module m-reading"><span class="module-tag">Practice</span><div class="module-icon">L</div><div class="module-name">Practice Library</div><div class="module-desc">Bài tự biên soạn có nguồn, dẫn chứng và bản dịch đầy đủ; đã rà soát nội bộ, chưa hiệu chỉnh độ khó.</div><div class="module-stat">15 bài · 195 câu <span class="arrow">→</span></div></a>
+<a href="mock.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">M</div><div class="module-name">Mock Test</div><div class="module-desc">7 đề mô phỏng độc lập, 12 phiên bản (gồm 5 bản lịch sử); 40 câu, 60 phút, tự lưu và chữa bài có bằng chứng.</div></a>
+<a href="performance.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">P</div><div class="module-name">Tiến độ học tập</div><div class="module-desc">Điểm đề xác thực, lịch sử thi thử và việc cần ôn — tách riêng từng nhóm.</div></a></div>
+<h3 class="module-heading">02 · Chữa bài và ôn tập</h3>
+<div class="modules">
+<a href="notebook.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">E</div><div class="module-name">Mistake Notebook</div><div class="module-desc">Tự lưu câu sai, phân loại nguyên nhân, luyện lại theo lịch.</div><div class="module-stat">Ôn câu sai <span class="arrow">→</span></div></a>
+<a href="deep.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">D</div><div class="module-name">Intensive Reading &amp; Paraphrase</div><div class="module-desc">Phân tích câu dài, luyện logic, luyện diễn đạt tương đương và ôn câu sai.</div><div class="module-stat">51 câu học sâu <span class="arrow">→</span></div></a>
+<a href="logic.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">G</div><div class="module-name">Logic Lab</div><div class="module-desc">Phân biệt đúng, sai, chưa đủ căn cứ.</div><div class="module-stat">30 bài luyện <span class="arrow">→</span></div></a>
+<a href="argument.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">A</div><div class="module-name">Paragraph Lab</div><div class="module-desc">Tìm ý chính và chức năng của chi tiết trong lập luận.</div><div class="module-stat">24 bài luyện <span class="arrow">→</span></div></a>
+<a href="context-vocab.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">V</div><div class="module-name">Context Vocabulary SRS</div><div class="module-desc">Từ vựng trong bài đọc, nghe phát âm và ôn theo ngày đến hạn.</div><div class="module-stat">120 mục từ <span class="arrow">→</span></div></a></div>
+<h3 class="module-heading">03 · Tài liệu và dữ liệu</h3>
+<div class="modules">
+<a href="personal.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">T</div><div class="module-name">Tài liệu cá nhân</div><div class="module-desc">Dán bài đọc hoặc nhập file TXT, lưu ghi chú riêng trên thiết bị.</div></a>
+<a href="backup.html" class="module m-reading"><span class="module-tag">Lab</span><div class="module-icon">B</div><div class="module-name">Sao lưu tiến độ</div><div class="module-desc">Chuyển thiết bị qua file JSON hoặc văn bản sao chép.</div><div class="module-stat">Không cần tài khoản <span class="arrow">→</span></div></a></div>
+<h3 class="module-heading">04 · Kho nội dung cũ (chưa kiểm định đầy đủ)</h3>
+<div class="modules">
+<a href="reading.html" class="module m-reading">
+      <span class="module-tag">Archive</span>
       <div class="module-icon">R</div>
-      <div class="module-name">Reading</div>
-      <div class="module-desc">Academic & General passages, highlight từ vựng, timer 60 phút, giải thích đáp án.</div>
-      <div class="module-stat">0 / 40 tests <span class="arrow">→</span></div>
+      <div class="module-name">Kho Reading cũ</div>
+      <div class="module-desc">Kho tham khảo ngoài lộ trình chính. Cần xác nhận trước khi luyện; các bộ có lỗi dữ kiện bị tạm khóa. Điểm cũ vẫn được giữ.</div>
+      <div class="module-stat">40 bộ lưu trữ <span class="arrow">→</span></div>
     </a>
-
-    <a href="writing.html" class="module m-writing">
-      <span class="module-tag">Skill</span>
-      <div class="module-icon">W</div>
-      <div class="module-name">Writing</div>
-      <div class="module-desc">Task 1 & 2, sample band 6–9, template, checklist 4 tiêu chí chấm.</div>
-      <div class="module-stat">0 essays viết <span class="arrow">→</span></div>
-    </a>
-
-    <a href="speaking.html" class="module m-speaking">
-      <span class="module-tag">Skill</span>
-      <div class="module-icon">S</div>
-      <div class="module-name">Speaking</div>
-      <div class="module-desc">Part 1/2/3 với cue card, timer, ghi âm trực tiếp, sample answers theo band.</div>
-      <div class="module-stat">0 buổi nói <span class="arrow">→</span></div>
-    </a>
-
-    <a href="vocabulary.html" class="module m-vocab">
+<a href="vocabulary.html" class="module m-vocab">
       <span class="module-tag">Tool</span>
       <div class="module-icon">V</div>
       <div class="module-name">Vocabulary</div>
-      <div class="module-desc">Flashcard + spaced repetition, 20 chủ đề IELTS, collocations.</div>
-      <div class="module-stat">0 từ đã thuộc <span class="arrow">→</span></div>
-    </a>
-
-    <a href="grammar.html" class="module m-grammar">
-      <span class="module-tag">Tool</span>
-      <div class="module-icon">G</div>
-      <div class="module-name">Grammar</div>
-      <div class="module-desc">Cấu trúc band 7+, bài tập tương tác, lỗi sai thường gặp.</div>
-      <div class="module-stat">0 / 30 bài <span class="arrow">→</span></div>
-    </a>
-
-    <a href="mocktest.html" class="module m-mock">
-      <span class="module-tag">Exam</span>
-      <div class="module-icon">M</div>
-      <div class="module-name">Mock Test</div>
-      <div class="module-desc">Thi thử full 2h45p mô phỏng phòng thi, chấm 4 kỹ năng, báo cáo chi tiết.</div>
-      <div class="module-stat">0 lần thi thử <span class="arrow">→</span></div>
-    </a>
-
-    <a href="studyplan.html" class="module m-plan">
-      <span class="module-tag">Plan</span>
-      <div class="module-icon">P</div>
-      <div class="module-name">Study Plan</div>
-      <div class="module-desc">Lộ trình 3–6 tháng cá nhân hóa, milestone, điều chỉnh theo điểm yếu.</div>
-      <div class="module-stat">Chưa thiết lập <span class="arrow">→</span></div>
-    </a>
-
-    <a href="resources.html" class="module m-resources">
-      <span class="module-tag">Hub</span>
-      <div class="module-icon">★</div>
-      <div class="module-name">Resources</div>
-      <div class="module-desc">Cambridge audio, IELTS Liz, Simon, Mat Clark, YouTube channels uy tín.</div>
-      <div class="module-stat">15+ tài liệu <span class="arrow">→</span></div>
-    </a>
-
-  </div>
-
-  <!-- WEEKLY PLAN -->
-  <h2 class="section-title fade-in delay-4" id="plan">
-    Tuần này
-    <span class="section-sub">Gợi ý lịch học · 7 ngày</span>
-  </h2>
-
-  <div class="plan-strip fade-in delay-4">
-    <div class="plan-header">
-      <div class="plan-title">Week 1 · <span>Foundation</span></div>
-      <div style="font-size:13px;opacity:.8;">Mục tiêu: 1.5h/ngày · Cambridge 10</div>
-    </div>
-    <div class="week-grid">
-      <div class="day done">
-        <div class="day-name">Mon</div>
-        <div class="day-num">12</div>
-        <div class="day-task">Listening T1</div>
-      </div>
-      <div class="day done">
-        <div class="day-name">Tue</div>
-        <div class="day-num">13</div>
-        <div class="day-task">Reading P1</div>
-      </div>
-      <div class="day today">
-        <div class="day-name">Wed</div>
-        <div class="day-num">14</div>
-        <div class="day-task">Vocab + Grammar</div>
-      </div>
-      <div class="day">
-        <div class="day-name">Thu</div>
-        <div class="day-num">15</div>
-        <div class="day-task">Writing T1</div>
-      </div>
-      <div class="day">
-        <div class="day-name">Fri</div>
-        <div class="day-num">16</div>
-        <div class="day-task">Speaking P1</div>
-      </div>
-      <div class="day">
-        <div class="day-name">Sat</div>
-        <div class="day-num">17</div>
-        <div class="day-task">Listening T2</div>
-      </div>
-      <div class="day">
-        <div class="day-name">Sun</div>
-        <div class="day-num">18</div>
-        <div class="day-task">Review tuần</div>
-      </div>
-    </div>
-  </div>
-
+      <div class="module-desc">Flashcard, bài kiểm tra từ vựng, 19 chủ đề và collocations.</div>
+      <div class="module-stat">1.520 mục từ vựng <span class="arrow">→</span></div>
+    </a></div>
+  <h2 class="section-title" id="plan">Gợi ý học Reading</h2>
+  <div class="plan-strip"><div class="plan-header"><div class="plan-title">Luyện kỹ năng · <span>Chữa bài</span></div></div><p>Đọc bài, ghi lại bằng chứng và nguyên nhân sai, ôn từ trong ngữ cảnh. Dùng đề xác thực chưa từng làm để theo dõi năng lực; điểm kho mô phỏng không quy đổi thành band.</p><p><a href="plan.html">Mở lộ trình cá nhân và ghi kết quả →</a></p></div>
+  <h2 class="section-title" id="resources">Nguồn IELTS chính thức</h2>
+  <div class="modules"><a class="module m-reading" href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"><div class="module-name">IELTS.org</div><div class="module-desc">Bài mẫu Academic chính thức</div></a><a class="module m-vocab" href="https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading"><div class="module-name">Reading format</div><div class="module-desc">Cấu trúc và dạng câu hỏi</div></a></div>
   <!-- QUOTE -->
   <div class="quote-card fade-in delay-4">
     <div class="quote-mark">"</div>
@@ -632,7 +522,7 @@
   </div>
 
   <footer>
-    <strong>IELTS Lab</strong> · Tài liệu dựa trên <strong>Cambridge English IELTS 10–19</strong> · Lưu tiến độ local, không cần đăng nhập
+    <strong>IELTS Lab</strong> · Nội dung tự biên soạn, chưa hiệu chỉnh độ khó · Không phải đề Cambridge chính thức · Lưu tiến độ trong trình duyệt, không cần đăng nhập
   </footer>
 
 </div>
@@ -640,9 +530,11 @@
 <script>
   // Streak counter from localStorage
   (function(){
+    try {
     const today = new Date().toDateString();
     const last = localStorage.getItem('ielts_last_visit');
-    let streak = parseInt(localStorage.getItem('ielts_streak') || '0');
+    let streak = Number(localStorage.getItem('ielts_streak') || '0');
+    if(!Number.isSafeInteger(streak)||streak<0||streak>9999999)streak=0;
     if(last !== today){
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate()-1);
@@ -652,6 +544,7 @@
       localStorage.setItem('ielts_last_visit', today);
     }
     document.getElementById('streak').textContent = streak;
+    } catch { document.getElementById('streak').textContent='—'; document.getElementById('storageNotice').hidden=false; }
   })();
 
   // Animate skill bars on scroll

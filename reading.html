@@ -4,9 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Reading · IELTS Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --coral:#FF6B6B; --tangerine:#FF9F45; --sunshine:#FFD23F;
@@ -17,7 +14,7 @@
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    font-family:'Plus Jakarta Sans',sans-serif;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
     background:var(--paper); color:var(--ink);
     overflow-x:hidden; min-height:100vh;
     background-image:
@@ -38,7 +35,7 @@
     border:3px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);
     margin-bottom:32px;
   }
-  .logo{font-family:'Fraunces',serif;font-weight:900;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);}
+  .logo{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);}
   .logo-dot{width:14px;height:14px;border-radius:50%;background:var(--sunshine);box-shadow:0 0 0 3px var(--coral);animation:pulse 2s ease-in-out infinite;}
   @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
   .back-btn{
@@ -61,17 +58,17 @@
   }
   .page-header::after{
     content:'R';position:absolute;right:30px;top:30px;
-    font-family:'Fraunces',serif;font-size:140px;font-weight:900;
+    font-family:Georgia,'Times New Roman',serif;font-size:140px;font-weight:900;
     color:var(--paper);line-height:1;z-index:1;
   }
   .page-header > *{position:relative;z-index:2;}
   .crumb{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;background:var(--ink);color:var(--paper);display:inline-block;padding:6px 12px;border-radius:20px;margin-bottom:14px;}
-  .page-title{font-family:'Fraunces',serif;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:12px;max-width:600px;}
+  .page-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:12px;max-width:600px;}
   .page-title em{font-style:italic;background:var(--ink);color:var(--sunshine);padding:0 8px;border-radius:8px;display:inline-block;transform:rotate(-2deg);}
   .page-sub{font-size:15px;line-height:1.5;max-width:560px;font-weight:500;margin-bottom:20px;}
   .quick-stats{display:flex;gap:10px;flex-wrap:wrap;}
   .stat-pill{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;}
-  .stat-pill strong{color:var(--sunshine);font-family:'JetBrains Mono',monospace;}
+  .stat-pill strong{color:var(--sunshine);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}
 
   .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
   .tab{
@@ -104,7 +101,7 @@
   .test-card.coming{opacity:.55;cursor:not-allowed;background:#f0e8db;}
   .test-card.coming:hover{transform:none;box-shadow:var(--shadow-sm);}
   .test-book{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;opacity:.6;margin-bottom:8px;}
-  .test-num{font-family:'Fraunces',serif;font-size:34px;font-weight:900;line-height:1;margin-bottom:6px;letter-spacing:-.02em;}
+  .test-num{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:900;line-height:1;margin-bottom:6px;letter-spacing:-.02em;}
   .test-topic{font-size:13px;font-weight:600;opacity:.75;margin-bottom:12px;}
   .test-badges{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
   .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em;}
@@ -115,12 +112,12 @@
   .badge-ready{background:var(--ink);color:var(--sunshine);}
   .badge-soon{background:#999;color:var(--paper);}
   .test-meta{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:2px dashed rgba(26,27,58,.2);font-size:12px;font-weight:600;}
-  .test-score{font-family:'JetBrains Mono',monospace;color:var(--mint);}
+  .test-score{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mint);}
   .test-score.empty{color:var(--ink);opacity:.4;}
   .test-arrow{font-size:18px;font-weight:900;}
 
   .section-title{
-    font-family:'Fraunces',serif;font-size:28px;font-weight:800;
+    font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:800;
     letter-spacing:-.02em;margin:40px 0 20px;display:flex;align-items:center;gap:12px;
   }
   .section-title::before{
@@ -132,10 +129,10 @@
     background:var(--ink);color:var(--paper);border-radius:20px;padding:30px;
     border:3px solid var(--ink);box-shadow:var(--shadow);margin-top:32px;
   }
-  .tips-title{font-family:'Fraunces',serif;font-size:24px;font-weight:800;margin-bottom:18px;color:var(--sunshine);}
+  .tips-title{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:800;margin-bottom:18px;color:var(--sunshine);}
   .tips-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
   .tip-item{background:rgba(255,248,240,.08);border-radius:12px;padding:16px;border:2px solid rgba(255,248,240,.15);}
-  .tip-num{font-family:'Fraunces',serif;font-size:32px;font-weight:900;color:var(--sunshine);line-height:1;margin-bottom:6px;}
+  .tip-num{font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:900;color:var(--sunshine);line-height:1;margin-bottom:6px;}
   .tip-text{font-size:13px;line-height:1.5;}
 
   .test-view{display:none;}
@@ -151,7 +148,7 @@
   }
   .timer-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .timer-display{
-    font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:26px;font-weight:700;
     background:var(--sunshine);color:var(--ink);padding:6px 14px;border-radius:10px;
     border:2px solid var(--ink);
   }
@@ -182,11 +179,11 @@
   
   .passage-header{padding-bottom:16px;border-bottom:2px dashed rgba(26,27,58,.2);margin-bottom:18px;}
   .passage-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--hotpink);}
-  .passage-title{font-family:'Fraunces',serif;font-size:26px;font-weight:800;line-height:1.1;margin-top:6px;letter-spacing:-.01em;}
+  .passage-title{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:800;line-height:1.1;margin-top:6px;letter-spacing:-.01em;}
   
   .passage-body{font-family:'Lora',serif;font-size:16px;line-height:1.7;color:var(--ink);}
   .passage-body p{margin-bottom:16px;}
-  .passage-body .para-num{font-family:'Fraunces',serif;font-weight:800;color:var(--hotpink);margin-right:6px;font-size:18px;}
+  .passage-body .para-num{font-family:Georgia,'Times New Roman',serif;font-weight:800;color:var(--hotpink);margin-right:6px;font-size:18px;}
   .passage-body ::selection{background:var(--sunshine);color:var(--ink);}
   
   .vocab{
@@ -197,7 +194,7 @@
   .translation-box{
     display:none;background:var(--cream);border:2px solid var(--ink);
     border-radius:12px;padding:18px;margin-top:16px;
-    font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.6;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.6;
   }
   .translation-box.show{display:block;animation:fadeSlide .3s ease-out;}
   @keyframes fadeSlide{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
@@ -206,7 +203,7 @@
 
   .q-group{margin-bottom:24px;}
   .q-group-title{
-    font-family:'Fraunces',serif;font-size:17px;font-weight:800;
+    font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:800;
     padding:10px 14px;background:var(--cream);border:2px solid var(--ink);
     border-radius:10px;margin-bottom:12px;
   }
@@ -226,7 +223,7 @@
     display:inline-flex;align-items:center;justify-content:center;
     width:26px;height:26px;background:var(--ink);color:var(--paper);
     border-radius:50%;font-weight:800;font-size:12px;margin-right:8px;
-    font-family:'JetBrains Mono',monospace;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
   }
   .q-text{font-size:13px;line-height:1.5;font-weight:500;}
   
@@ -245,13 +242,13 @@
     display:flex;gap:8px;
   }
   .headings-list li strong{
-    color:var(--hotpink);font-family:'JetBrains Mono',monospace;
+    color:var(--hotpink);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
     font-weight:700;min-width:24px;
   }
   .q-paragraph-label{
     display:inline-block;background:var(--hotpink);color:var(--paper);
     padding:3px 10px;border-radius:6px;font-weight:700;font-size:13px;
-    font-family:'JetBrains Mono',monospace;margin-right:8px;
+    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;margin-right:8px;
   }
   .heading-select, .info-select{
     padding:7px 10px;border:2px solid var(--ink);border-radius:8px;
@@ -324,7 +321,7 @@
     opacity:0;transition:opacity .2s;font-family:inherit;
   }
   .vocab-popup.show{opacity:1;}
-  .vocab-popup .word{color:var(--sunshine);font-family:'Fraunces',serif;font-size:15px;font-weight:800;margin-bottom:4px;}
+  .vocab-popup .word{color:var(--sunshine);font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:800;margin-bottom:4px;}
 
   .result-modal{
     display:none;position:fixed;inset:0;background:rgba(26,27,58,.7);
@@ -336,18 +333,18 @@
     padding:36px;max-width:520px;width:100%;box-shadow:var(--shadow);
     text-align:center;max-height:90vh;overflow-y:auto;
   }
-  .result-band{font-family:'Fraunces',serif;font-size:96px;font-weight:900;line-height:1;color:var(--hotpink);margin:14px 0;}
+  .result-band{font-family:Georgia,'Times New Roman',serif;font-size:96px;font-weight:900;line-height:1;color:var(--hotpink);margin:14px 0;}
   .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;}
   .result-stat{background:var(--cream);border:2px solid var(--ink);border-radius:12px;padding:12px;}
-  .result-stat-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;}
+  .result-stat-val{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:22px;font-weight:800;}
   .result-stat-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;opacity:.7;}
 
   .fade-in{opacity:0;transform:translateY(20px);animation:fadeIn .6s ease-out forwards;}
   @keyframes fadeIn{to{opacity:1;transform:translateY(0);}}
   .delay-1{animation-delay:.1s;}.delay-2{animation-delay:.2s;}.delay-3{animation-delay:.3s;}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="beta.css"></head>
+<body><a class="skip-content" href="#mainContent">Bỏ qua điều hướng, đến nội dung</a><p id="legacyStorageNotice" role="status" hidden style="padding:12px;margin:12px;background:#fff1c7;color:#1a1b3a;border-radius:8px"></p>
 <div class="wrap">
 
   <nav class="topbar fade-in">
@@ -356,43 +353,49 @@
       <span>IELTS<em style="color:var(--sunshine);font-style:italic;">.lab</em></span>
     </a>
     <a href="index.html" class="back-btn">← Dashboard</a>
-  </nav>
+  </nav><div id="mainContent" class="skip-target" tabindex="-1">Nội dung chính</div>
 
   <div class="listing-view" id="listingView">
 
     <header class="page-header fade-in delay-1">
-      <span class="crumb">Module 02 · Reading</span>
-      <h1 class="page-title">Đọc hiểu với <em>Cambridge</em></h1>
-      <p class="page-sub">🎉 40 tests đã sẵn sàng! Bộ tests đầy đủ với passages tự viết theo phong cách Cambridge IELTS, dịch tiếng Việt, từ vựng, và giải thích đáp án chi tiết.</p>
+      <span class="crumb">ARCHIVE · THAM KHẢO</span>
+      <h1 class="page-title">Kho <em>Reading cũ</em></h1>
+      <p class="page-sub">Kho bài luyện mô phỏng, nguồn và đáp án chưa được kiểm định đầy đủ. Không phải đề Cambridge chính thức. Chỉ dùng để tham khảo, không dùng để suy ra band IELTS. Ưu tiên <a href="library.html">Practice Library</a> và <a href="mock.html">Mock Test</a> trong lộ trình chính.</p>
+      <div style="padding:14px;border:1px solid currentColor;border-radius:12px;margin:12px 0;line-height:1.6;max-width:760px">
+        <strong>Không thuộc lộ trình học chính.</strong> Chưa có bộ nào được duyệt toàn diện. Các bài cũ chỉ phù hợp để tham khảo có thận trọng; lời giải và bản dịch có thể sai hoặc thiếu. Điểm cũ và đánh dấu vẫn được lưu.
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer"><input id="referenceOptIn" type="checkbox" onchange="renderTests()" style="margin-top:5px;flex-shrink:0"> <span>Tôi hiểu giới hạn và muốn mở bài tham khảo chưa kiểm định trong phiên này.</span></label>
+        <p id="referenceStatus" role="status" style="font-size:13px;margin-top:6px"></p>
+      </div>
       <div class="quick-stats">
-        <div class="stat-pill">📚 <strong id="readyTests">40</strong>/40 tests ready 🎉</div>
-        <div class="stat-pill">✅ <strong id="doneTests">0</strong> completed</div>
-        <div class="stat-pill">⭐ Best: <strong id="bestScore">--</strong></div>
-        <div class="stat-pill">📊 Avg: <strong id="avgScore">--</strong></div>
+        <div class="stat-pill">📚 <strong id="readyTests">40</strong> bộ lưu trữ · <strong id="availableTests">—</strong> chưa kiểm định / <strong id="blockedTests">—</strong> tạm khóa</div>
+        <div class="stat-pill">✅ <strong id="doneTests">0</strong> bài có điểm tham khảo hiện hành</div>
+        <div class="stat-pill">⭐ Cao nhất (tham khảo): <strong id="bestScore">--</strong></div>
+        <div class="stat-pill">📊 TB tham khảo: <strong id="avgScore">--</strong></div>
       </div>
     </header>
 
     <div class="tabs fade-in delay-2">
-      <button class="tab active" data-tab="all" onclick="filterTests('all')">All</button>
-      <button class="tab" data-tab="ready" onclick="filterTests('ready')">📍 Sẵn sàng</button>
+      <button class="tab active" data-tab="all" onclick="filterTests('all')">Tất cả</button>
+      <button class="tab" data-tab="ready" onclick="filterTests('ready')">Chưa kiểm định</button>
+      <button class="tab" data-tab="quarantine" onclick="filterTests('quarantine')">Tạm khóa</button>
       <button class="tab" data-tab="done" onclick="filterTests('done')">✅ Đã làm</button>
       <button class="tab" data-tab="marked" onclick="filterTests('marked')">🔖 Đánh dấu</button>
     </div>
 
     <div class="filter-bar fade-in delay-2">
-      <label>Sách:</label>
+      <label>Nhóm bài:</label>
       <select id="bookFilter" onchange="renderTests()">
         <option value="all">Tất cả</option>
-        <option value="19">Cambridge 19</option><option value="18">Cambridge 18</option>
-        <option value="17">Cambridge 17</option><option value="16">Cambridge 16</option>
-        <option value="15">Cambridge 15</option><option value="14">Cambridge 14</option>
-        <option value="13">Cambridge 13</option><option value="12">Cambridge 12</option>
-        <option value="11">Cambridge 11</option><option value="10">Cambridge 10</option>
+        <option value="19">Nhóm 19</option><option value="18">Nhóm 18</option>
+        <option value="17">Nhóm 17</option><option value="16">Nhóm 16</option>
+        <option value="15">Nhóm 15</option><option value="14">Nhóm 14</option>
+        <option value="13">Nhóm 13</option><option value="12">Nhóm 12</option>
+        <option value="11">Nhóm 11</option><option value="10">Nhóm 10</option>
       </select>
       <label style="margin-left:auto;">Sắp xếp:</label>
       <select id="sortFilter" onchange="renderTests()">
-        <option value="newest">Mới nhất</option>
-        <option value="oldest">Cũ nhất</option>
+        <option value="newest">Mã nhóm giảm dần</option>
+        <option value="oldest">Mã nhóm tăng dần</option>
       </select>
     </div>
 
@@ -402,11 +405,11 @@
     <div class="tips-box">
       <div class="tips-title">⚡ 6 chiến lược Reading band 7+</div>
       <div class="tips-list">
-        <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Skim 2 phút/passage</strong> trước khi đọc câu hỏi — nắm topic, không cần hiểu chi tiết.</div></div>
+        <div class="tip-item"><div class="tip-num">01</div><div class="tip-text"><strong>Skim nhanh nếu phù hợp</strong> trước khi đọc câu hỏi — nắm topic, không cần hiểu chi tiết.</div></div>
         <div class="tip-item"><div class="tip-num">02</div><div class="tip-text"><strong>Đọc câu hỏi trước</strong>, gạch chân keywords (tên riêng, số, năm, từ khóa).</div></div>
         <div class="tip-item"><div class="tip-num">03</div><div class="tip-text"><strong>Scan tìm keywords</strong> — paraphrase là chìa khóa, ít khi giống y nguyên.</div></div>
         <div class="tip-item"><div class="tip-num">04</div><div class="tip-text"><strong>Quản lý thời gian</strong>: 20 phút/passage. Passage 3 thường khó nhất.</div></div>
-        <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>True/False/NG</strong>: NG = không có trong bài. False = có nhưng trái ngược.</div></div>
+        <div class="tip-item"><div class="tip-num">05</div><div class="tip-text"><strong>True/False/NG</strong>: NG = bài không đủ thông tin để khẳng định hoặc bác bỏ. False = bài có thông tin mâu thuẫn.</div></div>
         <div class="tip-item"><div class="tip-num">06</div><div class="tip-text"><strong>Đừng bỏ trống</strong> — không bị trừ điểm khi sai. Câu khó? Đánh dấu, quay lại.</div></div>
       </div>
     </div>
@@ -428,6 +431,7 @@
       </div>
     </div>
 
+    <p style="font-size:13px;padding:8px 12px;line-height:1.5" role="note">Bài cũ chưa kiểm định · Điểm chỉ đối chiếu đáp án lưu sẵn, không đánh giá năng lực IELTS. Bản dịch có thể chỉ là tóm tắt.</p>
     <div class="reading-layout">
       <div class="passage-panel" id="passagePanel"></div>
       <div class="questions-panel" id="questionsPanel"></div>
@@ -437,8 +441,8 @@
 
   <div class="result-modal" id="resultModal">
     <div class="result-card">
-      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--hotpink);">Estimated Band</div>
-      <div class="result-band" id="resultBand">6.5</div>
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--hotpink);">Tỷ lệ khớp đáp án lưu sẵn</div>
+      <div class="result-band" id="resultBand">--</div>
       <div style="font-size:14px;font-weight:600;opacity:.7;" id="resultMsg">Khá tốt!</div>
       <div class="result-stats">
         <div class="result-stat"><div class="result-stat-val" id="resultCorrect">0</div><div class="result-stat-lbl">Đúng</div></div>
@@ -458,6 +462,9 @@
 </div>
 
 <script src="tests-data.js"></script>
+<script src="reading-rules.js"></script>
+<script src="quality-data.js"></script>
+<script src="legacy-storage.js"></script>
 <script>
 const BOOKS = [10,11,12,13,14,15,16,17,18,19];
 const TEST_LIST = [];
@@ -472,11 +479,12 @@ BOOKS.forEach(book=>{
   }
 });
 
-function getProgress(){try{return JSON.parse(localStorage.getItem('ielts_reading_progress')||'{}');}catch(e){return {};}}
-function saveProgress(p){localStorage.setItem('ielts_reading_progress',JSON.stringify(p));}
-function getMarks(){try{return JSON.parse(localStorage.getItem('ielts_reading_marks')||'{}');}catch(e){return {};}}
-function saveMarks(m){localStorage.setItem('ielts_reading_marks',JSON.stringify(m));}
+function getProgress(){return LegacyStorage.read('ielts_reading_progress');}
+function saveProgress(v){return LegacyStorage.write('ielts_reading_progress',v);}
+function getMarks(){return LegacyStorage.read('ielts_reading_marks');}
+function saveMarks(v){return LegacyStorage.write('ielts_reading_marks',v);}
 
+const referenceEnabled=()=>document.getElementById('referenceOptIn').checked;
 let currentTab='all';
 function filterTests(tab){
   currentTab=tab;
@@ -490,48 +498,55 @@ function renderTests(){
   const sort=document.getElementById('sortFilter').value;
   const progress=getProgress();
   const marks=getMarks();
+  const optedIn=referenceEnabled();
+  document.getElementById('referenceStatus').textContent=optedIn?'Đã mở chế độ tham khảo. Bộ tạm khóa vẫn không thể luyện.':'Đang ở chế độ kho lưu trữ. Bật xác nhận phía trên nếu muốn luyện tham khảo.';
+  const blockedCount=TEST_LIST.filter(t=>QUALITY_DATA.sets[t.id]?.status==='quarantine').length;
+  document.getElementById('readyTests').textContent=TEST_LIST.filter(t=>t.ready).length;
+  document.getElementById('availableTests').textContent=TEST_LIST.filter(t=>t.ready&&QUALITY_DATA.sets[t.id]?.status!=='quarantine').length;
+  document.getElementById('blockedTests').textContent=blockedCount;
   
   let list=[...TEST_LIST];
   if(book!=='all') list=list.filter(t=>t.book===parseInt(book));
-  if(currentTab==='ready') list=list.filter(t=>t.ready);
+  if(currentTab==='ready') list=list.filter(t=>t.ready && QUALITY_DATA.sets[t.id]?.status!=='quarantine');
+  if(currentTab==='quarantine') list=list.filter(t=>QUALITY_DATA.sets[t.id]?.status==='quarantine');
   if(currentTab==='done') list=list.filter(t=>progress[t.id]);
   if(currentTab==='marked') list=list.filter(t=>marks[t.id] && Object.keys(marks[t.id]).length>0);
   
   list.sort((a,b)=>sort==='newest'?(b.book-a.book||a.test-b.test):(a.book-b.book||a.test-b.test));
   
-  if(list.length===0){
-    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;opacity:.6;font-weight:600;">Không có test nào phù hợp.</div>`;
-    return;
-  }
-  
-  grid.innerHTML=list.map(t=>{
+  grid.innerHTML=list.length===0?`<div style="grid-column:1/-1;text-align:center;padding:40px;opacity:.6;font-weight:600;">Không có bài nào phù hợp.</div>`:list.map(t=>{
     const p=progress[t.id];
     const ready=t.ready;
+    const quality=QUALITY_DATA.sets[t.id];
+    const blocked=quality?.status==='quarantine';
     const difficulty=t.data?.difficulty||'';
     const diffClass={'Easy':'badge-easy','Medium':'badge-med','Hard':'badge-hard'}[difficulty]||'badge-med';
     return `
-      <div class="test-card ${ready?'':'coming'}" onclick="${ready?`openTest('${t.id}')`:'showComingSoon()'}">
-        <div class="test-book">Cambridge IELTS ${t.book}</div>
-        <div class="test-num">Test ${t.test}</div>
+      <div role="button" tabindex="0" class="test-card ${ready&&!blocked&&optedIn?'':'coming'}" onclick="${ready?`openTest('${t.id}')`:'showComingSoon()'}">
+        <div class="test-book">Nhóm bài ${t.book} · Mô phỏng</div>
+        <div class="test-num">Bài ${t.test}</div>
         <div class="test-topic">${ready?t.data.topic:'Coming soon · Nội dung sẽ được thêm'}</div>
         <div class="test-badges">
           <span class="badge badge-acad">Academic</span>
-          ${ready?`<span class="badge ${diffClass}">${difficulty}</span><span class="badge badge-ready">📍 Ready</span>`:`<span class="badge badge-soon">Coming Soon</span>`}
+          <span class="badge ${blocked?'badge-soon':'badge-med'}">${blocked?'Tạm khóa':quality?.status==='revise'?'Cần chỉnh sửa':'Chưa kiểm định đầy đủ'}</span>
+          ${ready?`<span class="badge ${diffClass}">${difficulty} (cũ)</span><span class="badge badge-ready">${t.data.passages.length===3?'3 passage · 40 câu':'1 passage · 13 câu'}</span>`:`<span class="badge badge-soon">Coming Soon</span>`}
         </div>
+        ${blocked?`<div class="test-topic">Phát hiện vấn đề về dữ kiện hoặc nội dung. Điểm cũ chỉ lưu lịch sử.</div>`:optedIn?'':`<div class="test-topic">Cần xác nhận chế độ tham khảo để mở bài.</div>`}
         <div class="test-meta">
-          <span class="test-score ${p?'':'empty'}">${p?`Band ${p.band}`:'Chưa làm'}</span>
+          <span class="test-score ${p?'':'empty'}">${p&&Number.isFinite(p.correct)&&Number.isFinite(p.total)&&p.total>0?`${p.correct}/${p.total} đúng${blocked?" · lịch sử tạm khóa":ReadingRules.isOld(p,t.id)?" · bản cũ":" · tham khảo"}`:'Chưa làm'}</span>
           <span class="test-arrow">→</span>
         </div>
       </div>
     `;
   }).join('');
   
-  const done=Object.keys(progress).length;
+  const records=TEST_LIST.map(t=>QUALITY_DATA.sets[t.id]?.status==='quarantine'||ReadingRules.isOld(progress[t.id],t.id)?null:progress[t.id]).filter(p=>p && Number.isFinite(p.correct) && Number.isFinite(p.total) && p.total>0 && p.correct>=0 && p.correct<=p.total);
+  const done=records.length;
   document.getElementById('doneTests').textContent=done;
-  const scores=Object.values(progress).map(p=>parseFloat(p.band)).filter(b=>!isNaN(b));
-  if(scores.length){
-    document.getElementById('bestScore').textContent=Math.max(...scores).toFixed(1);
-    document.getElementById('avgScore').textContent=(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1);
+  const scores=records.map(p=>100*p.correct/p.total);
+  if(optedIn&&scores.length){
+    document.getElementById('bestScore').textContent=Math.max(...scores).toFixed(0)+'%';
+    document.getElementById('avgScore').textContent=(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(0)+'%';
   } else {
     document.getElementById('bestScore').textContent='--';
     document.getElementById('avgScore').textContent='--';
@@ -539,7 +554,7 @@ function renderTests(){
 }
 
 function showComingSoon(){
-  alert('🎉 Tất cả 40 tests đã sẵn sàng! Click vào bất kỳ thẻ nào để bắt đầu.');
+  alert('Bài này chưa có dữ liệu.');
 }
 
 let currentTest=null;
@@ -551,6 +566,16 @@ let testStartTime=0;
 let testSubmitted=false;
 
 function openTest(testId){
+  if(!TESTS_DATA[testId] || !QUALITY_DATA.sets[testId]) return;
+  if(QUALITY_DATA.sets[testId].status==='quarantine'){
+    alert('Bộ bài tạm khóa do vấn đề về dữ kiện hoặc nội dung. Dữ liệu và điểm cũ vẫn được giữ.\n'+QUALITY_DATA.sets[testId].passages.map((p,i)=>'P'+(i+1)+': '+(p.notes||'Chưa rà soát nội dung.')).join('\n'));
+    return;
+  }
+  if(!referenceEnabled()){
+    document.getElementById('referenceOptIn').focus();
+    document.getElementById('referenceStatus').textContent='Hãy đọc cảnh báo và bật xác nhận trước khi mở bài tham khảo.';
+    return;
+  }
   currentTest=testId;
   userAnswers={};
   // Determine timer: 20min per passage, 60min total if 3 passages
@@ -563,10 +588,12 @@ function openTest(testId){
   
   document.getElementById('listingView').classList.add('hidden');
   document.getElementById('testView').classList.add('active');
-  document.getElementById('testTitle').textContent=`${testId.toUpperCase().replace('CAM','Cambridge ').replace('-T',' · Test ')} · ${data.title}`;
+  document.getElementById('testTitle').textContent=`${testId.toUpperCase().replace('CAM','Nhóm ').replace('-T',' · Bài ')} · ${data.title} · THAM KHẢO`;
   
   renderPassage();
   renderQuestions();
+  updateTimerDisplay();
+  document.getElementById('timerBtn').textContent='⏸';
   startTimer();
   document.getElementById('vnBtn').textContent='🇻🇳 VN';
   document.getElementById('vnBtn').classList.remove('active');
@@ -597,7 +624,7 @@ function renderPassage(){
         </div>
         <div class="passage-body">${passage.content}</div>
         <div class="translation-box" id="translationBox-${idx}">
-          <div style="font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--hotpink);margin-bottom:12px;">📘 Bản dịch tiếng Việt</div>
+          <div style="font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--hotpink);margin-bottom:12px;">📘 Tóm tắt / bản dịch cũ (chưa kiểm định)</div>
           ${passage.vi}
         </div>
       </div>
@@ -735,8 +762,9 @@ function renderQuestions(){
   document.getElementById('questionsPanel').innerHTML=html;
 }
 
-function saveAnswer(qId,val){userAnswers[qId]=val;}
+function saveAnswer(qId,val){if(!testSubmitted)userAnswers[qId]=val;}
 function selectTFNG(qId,val,btn){
+  if(testSubmitted)return;
   userAnswers[qId]=val;
   btn.parentNode.querySelectorAll('.tfng-btn').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
@@ -782,8 +810,8 @@ function startTimer(){
     updateTimerDisplay();
     if(timeLeft<=0){
       clearInterval(timerInterval);
-      alert('⏰ Hết giờ! Bài sẽ tự động nộp.');
-      submitTest();
+      timeLeft=0;
+      submitTest(true);
     }
   },1000);
 }
@@ -795,13 +823,15 @@ function updateTimerDisplay(){
   d.classList.toggle('warning',timeLeft<=180);
 }
 function toggleTimer(){
+  if(testSubmitted)return;
   timerPaused=!timerPaused;
   document.getElementById('timerBtn').textContent=timerPaused?'▶':'⏸';
 }
 
-function submitTest(){
-  if(testSubmitted) return;
-  if(!confirm('Bạn có chắc muốn nộp bài? Sau khi nộp sẽ xem được giải thích chi tiết.')) return;
+function escapeText(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function submitTest(auto=false){
+  if(testSubmitted || !currentTest || !referenceEnabled() || QUALITY_DATA.sets[currentTest]?.status==='quarantine') return;
+  if(!auto&&!confirm('Bạn có chắc muốn nộp bài? Sau khi nộp sẽ xem được giải thích từng câu.')) return;
   testSubmitted=true;
   clearInterval(timerInterval);
   
@@ -821,8 +851,7 @@ function submitTest(){
       g.items.forEach(item=>{
         const qId=`q${qNum}`;
         const user=(userAnswers[qId]||'').trim().toLowerCase();
-        const expected=item.answer.toLowerCase();
-        const ok=user===expected;
+        const ok=ReadingRules.isCorrect(user,item,g.type);
         if(ok) correct++;
         total++;
         
@@ -832,7 +861,7 @@ function submitTest(){
         }
         const elExp=document.getElementById('explain-'+qId);
         if(elExp){
-          elExp.innerHTML=`<strong>${ok?'✓ ĐÚNG':'✗ SAI'}</strong> · Đáp án: <strong>${item.answer}</strong>${user&&!ok?` (bạn trả lời: ${user})`:''}<br>💡 ${item.explain}`;
+          elExp.innerHTML=`<strong>${ok?'✓ ĐÚNG':'✗ SAI'}</strong> · Đáp án: <strong>${escapeText([item.answer,...(item.acceptedAnswers||[])].join(" / "))}</strong>${user&&!ok?` (bạn trả lời: ${escapeText(user)})`:''}<br>💡 ${item.explain}`;
           elExp.classList.add('show');
         }
         qNum++;
@@ -840,52 +869,40 @@ function submitTest(){
     });
   });
   
-  // Calculate band based on actual question count (out of 40 for full test, or scaled)
-  // If total = 40, use directly. If less, scale up.
-  const scaled = total === 40 ? correct : Math.round((correct/total)*40);
-  const band=calcBand(scaled);
-  
+  const accuracy=total?Math.round(correct/total*100):0;
+  document.querySelectorAll('#questionsPanel input, #questionsPanel select, #questionsPanel .tfng-btn, #questionsPanel .submit-btn').forEach(el=>el.disabled=true);
   const totalTime = data.passages.length * 1200;
   const timeUsed=totalTime-timeLeft;
   const tm=Math.floor(timeUsed/60).toString().padStart(2,'0');
   const ts=(timeUsed%60).toString().padStart(2,'0');
   
-  document.getElementById('resultBand').textContent=band;
+  document.getElementById('resultBand').textContent=accuracy+'%';
   document.getElementById('resultCorrect').textContent=correct;
   document.getElementById('resultTotal').textContent=total;
   document.getElementById('resultTime').textContent=`${tm}:${ts}`;
-  document.getElementById('resultMsg').textContent=getMsg(parseFloat(band));
+  document.getElementById('resultMsg').textContent='Kết quả tham khảo, không phải band IELTS. Bài chưa được kiểm định đầy đủ; không dùng kết quả này để ước lượng năng lực thi thật.';
   document.getElementById('resultModal').classList.add('show');
   
   const p=getProgress();
-  p[currentTest]={band:band,correct:correct,total:total,date:Date.now()};
+  const previous=p[currentTest];
+  const legacyResult=ReadingRules.isOld(previous,currentTest)?previous:previous?.legacyResult;
+  p[currentTest]={...(legacyResult?{legacyResult}:{}),correct:correct,total:total,date:Date.now(),accuracy:accuracy,source:"legacy-unverified",scoringVersion:3};
   saveProgress(p);
 }
 
-function calcBand(raw){
-  // IELTS Academic Reading raw → band conversion (out of 40)
-  const table=[[39,9.0],[37,8.5],[35,8.0],[33,7.5],[30,7.0],[27,6.5],[23,6.0],[19,5.5],[15,5.0],[13,4.5],[10,4.0],[8,3.5],[6,3.0],[4,2.5]];
-  for(const [min,b] of table) if(raw>=min) return b.toFixed(1);
-  return '2.0';
-}
-function getMsg(band){
-  if(band>=8) return '🔥 Xuất sắc! Trình độ rất tốt.';
-  if(band>=7) return '💪 Rất tốt! Giữ phong độ.';
-  if(band>=6) return '👍 Khá ổn. Luyện thêm dạng khó.';
-  if(band>=5) return '📚 Cần cải thiện. Tập trung paraphrase & vocab.';
-  return '🎯 Hãy luyện đều mỗi ngày!';
-}
 function closeResult(){document.getElementById('resultModal').classList.remove('show');}
 function exitTest(){
   if(timerInterval) clearInterval(timerInterval);
   document.getElementById('resultModal').classList.remove('show');
   document.getElementById('testView').classList.remove('active');
   document.getElementById('listingView').classList.remove('hidden');
+  currentTest=null;
   renderTests();
   window.scrollTo(0,0);
 }
 
 renderTests();
 </script>
+<script>document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".test-card[role=button],.topic-card[role=button]")){e.preventDefault();e.target.click();}});</script>
 </body>
 </html>

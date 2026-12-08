@@ -1,5 +1,6 @@
 // =================== TESTS DATA ===================
-// Mỗi test = 3 Reading Passages + 40 câu hỏi (chuẩn Cambridge IELTS Academic Reading)
+// Legacy practice: 21 full-format sets, 19 single-passage sets. Source and accuracy unverified; not official Cambridge material.
+// Existing camXX-tY keys retained only for local progress compatibility.
 // Passage tăng dần độ khó (P1 dễ → P3 khó); ~700-900 từ/passage
 // vi: dịch tiếng Việt (ẩn mặc định)
 // vocab: từ khó kèm nghĩa cho popup
@@ -169,7 +170,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 24–26',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
             { q: 'The Latin word "plumbum" means __________.', answer: 'lead', explain: 'Đoạn B: "the Latin word plumbum, meaning lead".' },
             { q: 'Lead concentrations began declining around the year __________ CE.', answer: '165', explain: 'Đoạn C: "beginning around 165 CE, lead concentrations began a precipitous decline".' },
@@ -208,7 +209,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 37–40',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
             { q: 'Smell molecules are usually small, light molecules called __________.', answer: 'volatiles', explain: 'Đoạn B: "small, light molecules called volatiles".' },
             { q: 'Smell receptors are located on the __________ epithelium in the nasal cavity.', answer: 'olfactory', explain: 'Đoạn B: "specialized cells in a small region of tissue called the olfactory epithelium".' },
@@ -382,7 +383,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 24–26',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
             { q: 'The Italian name for the traditional tuna catching technique is the __________.', answer: 'mattanza', explain: 'Đoạn B: "known in Italian as the mattanza".' },
             { q: 'Female bluefin tuna only reach maturity at __________ years old.', answer: 'four to five', explain: 'Đoạn E: "females reaching maturity only at four to five years old".' },
@@ -545,7 +546,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 10–13',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
             { q: 'CCD first attracted widespread attention in the year __________.', answer: '2006', explain: 'Đoạn B: "first attracted widespread attention in 2006".' },
             { q: 'Neonicotinoids were introduced in the __________.', answer: '1990s', explain: 'Đoạn C: "a class of pesticides introduced in the 1990s".' },
@@ -977,7 +978,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 10–13',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.',
           items: [
             { q: 'During deep sleep, the body releases __________ hormone.', answer: 'growth', explain: 'Đoạn D: "the body releases growth hormone".' },
             { q: 'Waste products linked to __________ disease accumulate during waking hours.', answer: 'Alzheimer\'s', explain: 'Đoạn E: "proteins associated with Alzheimer\'s disease".' },
@@ -1142,7 +1143,7 @@ const TESTS_DATA = {
       {
         group: 'Questions 10–13',
         type: 'fill',
-        instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+        instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
         items: [
           { q: 'Nubia converted to Christianity in the __________ century.', answer: 'sixth', explain: 'Đoạn B: "converted to Christianity in the sixth century".' },
           { q: 'The Aswan High Dam was completed in __________.', answer: '1971', explain: 'Đoạn E: "when the dam was completed in 1971".' },
@@ -1901,9 +1902,9 @@ const TESTS_DATA = {
           instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
             { q: 'The Arctic tern travels approximately __________ miles annually.', answer: '40,000', explain: 'Đoạn A: "roughly 40,000 miles annually".' },
-            { q: 'Birds may __________ their body weight by storing fat before migration.', answer: 'double', explain: 'Đoạn D: "sometimes doubling their mass with stored fat".' },
+            { q: 'Before migration, birds build up stored fat, sometimes __________ their mass.', answer: 'doubling', explain: 'Đoạn D: "sometimes doubling their mass with stored fat".' },
             { q: 'Birds rest and refuel at __________ during their long journeys.', answer: 'stopover sites', explain: 'Đoạn F: "stopover sites — wetlands, forests, and other habitats where birds rest and refuel".' },
-            { q: '__________ science projects have helped monitor bird populations.', answer: 'Citizen', explain: 'Đoạn G: "Citizen science projects have engaged millions of people".' }
+            { q: '__________ projects have helped monitor bird populations.', answer: 'Citizen-science', explain: 'Đoạn G: "Citizen-science projects have engaged millions of people".' }
           ]
         }
       ],
@@ -2991,7 +2992,7 @@ const TESTS_DATA = {
           type: 'fill',
           instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
-            { q: 'Provine found that people laugh about __________ times more often in company than alone.', answer: '30', explain: 'Đoạn B: "about thirty times more often in the company of others".' },
+            { q: 'Provine found that people laugh about __________ times more often in company than alone.', answer: 'thirty', acceptedAnswers: ['30'], explain: 'Đoạn B: "about thirty times more often in the company of others".' },
             { q: 'Laughter probably evolved from the play signals of young __________.', answer: 'animals', explain: 'Đoạn C: "evolved from the signals that young animals use during play".' },
             { q: 'Laughing releases natural painkilling chemicals called __________.', answer: 'endorphins', explain: 'Đoạn F: "natural painkilling chemicals called endorphins".' },
             { q: 'An intense fear of being laughed at is known as __________.', answer: 'gelotophobia', explain: 'Đoạn G: "a recognised psychological condition, known as gelotophobia".' }
@@ -3202,9 +3203,9 @@ const TESTS_DATA = {
         {
           group: 'Questions 37–40',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.',
           items: [
-            { q: 'McTaggart\'s influential work on time was published in __________.', answer: '1908', explain: 'Đoạn C: "writing in 1908".' },
+            { q: 'McTaggart proposed a distinction between two ways of thinking about time in __________.', answer: '1908', explain: 'Đoạn C: "writing in 1908".' },
             { q: 'According to relativity, there is no universal __________ shared across the universe.', answer: 'now', explain: 'Đoạn D: "there is no universal now shared across the universe".' },
             { q: 'The philosophical question of time connects to the problem of personal __________.', answer: 'identity', explain: 'Đoạn F: "the problem of personal identity".' },
             { q: 'Despite philosophical debates, the questions remain genuinely __________.', answer: 'open', explain: 'Đoạn G: "they remain genuinely open".' }
@@ -4591,7 +4592,7 @@ const TESTS_DATA = {
         {
           group: 'Questions 24–26',
           type: 'fill',
-          instruction: 'Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.',
+          instruction: 'Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.',
           items: [
             { q: 'Patients taking barbiturates developed __________, requiring higher doses for the same effect.', answer: 'tolerance', explain: 'Đoạn C: "Patients developed tolerance — requiring higher and higher doses".' },
             { q: 'Z-drugs produced unusual side effects including sleepwalking and __________ during sleep.', answer: 'unusual eating', explain: 'Đoạn F: "unusual side effects including sleepwalking, unusual eating during sleep".' },
@@ -5770,7 +5771,7 @@ const TESTS_DATA = {
         items: [
           { q: 'Researchers discovered REM sleep in the __________.', answer: '1950s', explain: 'Đoạn B: "since the 1950s, when researchers discovered REM".' },
           { q: 'Freud believed dreams expressed unconscious __________ disguised through symbols.', answer: 'desires', explain: 'Đoạn C: "expressions of unconscious desires that the dreamer\'s mind disguised".' },
-          { q: 'The activation-__________ hypothesis sees dreams as resulting from random brain activity.', answer: 'synthesis', explain: 'Đoạn D: "called the activation-synthesis hypothesis".' },
+          { q: 'The __________ hypothesis sees dreams as resulting from random brain activity.', answer: 'activation-synthesis', explain: 'Đoạn D: "called the activation-synthesis hypothesis".' },
           { q: 'Memory __________ theories propose that dreams help integrate new information into long-term memory.', answer: 'consolidation', explain: 'Đoạn E: "Memory consolidation theories propose that dreams reflect ongoing processes".' }
         ]
       }

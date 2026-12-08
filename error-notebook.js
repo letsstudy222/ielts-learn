@@ -1,0 +1,18 @@
+/* Independent error history, no effect on fresh-test or skill scores. */
+const ErrorNotebook=(()=>{'use strict';
+ const key='ielts_error_notebook_v1', intervals=[1,3,7,14,30], reasons=['','vocabulary','grammar','paraphrase','evidence','logic','time','instruction','careless','other'];
+ const labels={'':'Chưa phân loại',vocabulary:'Từ vựng',grammar:'Ngữ pháp',paraphrase:'Paraphrase',evidence:'Tìm sai bằng chứng',logic:'Suy luận / phạm vi',time:'Thiếu thời gian',instruction:'Sai yêu cầu đề',careless:'Bất cẩn / chính tả',other:'Khác'};
+ const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ function date(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))throw Error('date');const [y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d,12);if(today(x)!==s)throw Error('date');return x;}
+ function add(s,n){const x=date(s);x.setDate(x.getDate()+n);return today(x);}
+ const id=(p,q)=>p.id+':'+q.id;
+ function valid(r){try{return !!r&&Number.isInteger(r.revision)&&r.revision>0&&Number.isInteger(r.misses)&&r.misses>0&&Number.isInteger(r.reviews)&&r.reviews>=0&&Number.isInteger(r.stage)&&r.stage>=0&&r.stage<=intervals.length&&typeof r.lastAnswer==='string'&&r.lastAnswer.length<=400&&reasons.includes(r.reason)&&typeof r.note==='string'&&r.note.length<=500&&!!date(r.due)&&!!date(r.lastMiss)&&(r.history===undefined||(Array.isArray(r.history)&&r.history.length<=10&&r.history.every(h=>h&&['miss','review'].includes(h.kind)&&typeof h.correct==='boolean'&&typeof h.answer==='string'&&h.answer.length<=400&&!!date(h.day))));}catch{return false;}}
+ function read(raw){const x=raw==null?{}:JSON.parse(raw);if(!x||typeof x!=='object'||Array.isArray(x)||Object.values(x).some(r=>!valid(r)))throw Error('invalid notebook');return x;}
+ function history(r,event){return [...(r?.history||[]),event].slice(-10);}
+ function capture(records,p,items,day){date(day);const out={...records};for(const item of items){if(item.correct!==false)continue;const q=p.questions.find(q=>q.id===item.id);if(!q)continue;const k=id(p,q),old=out[k],r=valid(old)&&old.revision===p.revision?old:null;if(valid(old)&&old.revision!==p.revision){const base=k+"@r"+old.revision;let a=base,i=2;while(Object.hasOwn(out,a))a=base+"-"+i++;out[a]=old;}out[k]={revision:p.revision,misses:(r?.misses||0)+1,reviews:r?.reviews||0,stage:0,due:day,lastMiss:day,lastAnswer:String(item.selected??item.value??'').slice(0,400),reason:r?.reason||'',note:r?.note||'',history:history(r,{kind:'miss',correct:false,day,answer:String(item.selected??item.value??'').slice(0,400)})};}return out;}
+ function cards(data,records){return data.passages.flatMap(p=>p.questions.flatMap(q=>{const k=id(p,q),r=records[k];return valid(r)&&r.revision===p.revision?[{id:k,p,q,r}]:[];}));}
+ function queue(data,records,day,mode='due',scope=''){date(day);return cards(data,records).filter(c=>(!scope||scope===c.p.id)&&(mode==='all'||c.r.due<=day)).sort((a,b)=>a.r.due.localeCompare(b.r.due)||b.r.misses-a.r.misses||a.id.localeCompare(b.id));}
+ function grade(r,correct,day,answer=''){if(!valid(r))throw Error('record');date(day);const stage=correct?Math.min(r.stage+1,intervals.length):0;return {...r,reviews:r.reviews+1,stage,due:correct?add(day,intervals[stage-1]):day,history:history(r,{kind:'review',correct:!!correct,day,answer:String(answer).slice(0,400)})};}
+ function annotate(r,reason,note){if(!valid(r)||!reasons.includes(reason)||typeof note!=='string'||note.length>500)throw Error('annotation');return {...r,reason,note};}
+ return {key,intervals,reasons,labels,today,add,id,valid,read,capture,cards,queue,grade,annotate};
+})();if(typeof module!=='undefined'&&module.exports)module.exports=ErrorNotebook;
