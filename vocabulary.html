@@ -313,8 +313,8 @@
     .flashcard{padding:32px 24px;}
   }
 </style>
-<link rel="stylesheet" href="beta.css"></head>
-<body><a class="skip-content" href="#mainContent">Bỏ qua điều hướng, đến nội dung</a><p id="legacyStorageNotice" role="status" hidden style="padding:12px;margin:12px;background:#fff1c7;color:#1a1b3a;border-radius:8px"></p>
+<link rel="stylesheet" href="beta.css"><link rel="stylesheet" href="study-design.css"></head>
+<body class="legacy-page vocabulary-legacy"><a class="skip-content" href="#mainContent">Bỏ qua điều hướng, đến nội dung</a><p id="legacyStorageNotice" role="status" hidden style="padding:12px;margin:12px;background:#fff1c7;color:#1a1b3a;border-radius:8px"></p>
 <div class="wrap">
 
   <nav class="topbar fade-in">
@@ -322,20 +322,20 @@
       <span class="logo-dot"></span>
       <span>IELTS<em style="color:var(--sunshine);font-style:italic;">.lab</em></span>
     </a>
-    <a href="index.html" class="back-btn">← Dashboard</a>
+    <a href="index.html" class="back-btn">← Trang chủ</a>
   </nav><div id="mainContent" class="skip-target" tabindex="-1">Nội dung chính</div>
 
   <!-- =================== TOPIC LIST =================== -->
   <div class="topic-list" id="topicList">
 
     <header class="page-header fade-in delay-1">
-      <span class="crumb">Module 05 · Vocabulary</span>
+      <span class="crumb">KHO TỪ VỰNG · THAM KHẢO</span>
       <h1 class="page-title">Từ vựng theo <em>chủ đề</em></h1>
-      <p class="page-sub">300 từ vựng chia 2 cấp độ: 🌱 <strong>Foundation</strong> (Band 5-6) và 🔥 <strong>Intermediate</strong> (Band 6.5-7.5). Học bằng flashcard, kiểm tra quiz, lọc theo cấp độ trong chế độ List.</p>
+      <p class="page-sub">Chọn chủ đề, tự nhớ nghĩa bằng thẻ từ hoặc luyện trắc nghiệm. Hai nhóm cơ bản và mở rộng chỉ là phân loại tham khảo, không quy đổi thành band IELTS. Kho này chưa được kiểm định đầy đủ; ưu tiên <a href="context-vocab.html">ôn từ trong bài đọc</a> theo lịch học chính.</p>
       <div class="quick-stats">
-        <div class="stat-pill">📚 <strong>10</strong> chủ đề</div>
-        <div class="stat-pill">🌱 <strong>150</strong> Foundation</div>
-        <div class="stat-pill">🔥 <strong>150</strong> Intermediate</div>
+        <div class="stat-pill">📚 <strong id="topicCount">—</strong> chủ đề</div>
+        <div class="stat-pill">🌱 <strong id="foundationCount">—</strong> từ cơ bản</div>
+        <div class="stat-pill">🔥 <strong id="intermediateCount">—</strong> từ mở rộng</div>
         <div class="stat-pill">✅ Đã thuộc: <strong id="totalKnown">0</strong></div>
         <div class="stat-pill">🔄 Cần ôn: <strong id="totalReview">0</strong></div>
       </div>
@@ -356,27 +356,27 @@
         <div class="study-info">Từ <strong id="studyCurrent">1</strong>/<strong id="studyTotal">30</strong> · Đã thuộc: <strong id="studyKnown">0</strong> · Cần ôn: <strong id="studyReview">0</strong></div>
       </div>
       <div class="mode-tabs">
-        <button class="mode-btn active" id="mode-flashcard" onclick="setMode('flashcard')">🎴 Flashcard</button>
+        <button class="mode-btn active" id="mode-flashcard" onclick="setMode('flashcard')">Thẻ từ</button>
         <button class="mode-btn" id="mode-list" onclick="setMode('list')">📋 Danh sách</button>
-        <button class="mode-btn" id="mode-quiz" onclick="setMode('quiz')">🎯 Quiz</button>
+        <button class="mode-btn" id="mode-quiz" onclick="setMode('quiz')">Trắc nghiệm</button>
       </div>
     </div>
 
     <div class="filter-bar" id="filterBar" style="display:none;">
-      <label>Cấp độ:</label>
+      <label for="filterTier">Cấp độ:</label>
       <select id="filterTier" onchange="renderListMode()">
         <option value="all">Tất cả</option>
-        <option value="foundation">🌱 Foundation (Band 5-6)</option>
-        <option value="intermediate">🔥 Intermediate (Band 6.5-7.5)</option>
+        <option value="foundation">Cơ bản</option>
+        <option value="intermediate">Mở rộng</option>
       </select>
-      <label>Trạng thái:</label>
+      <label for="filterStatus">Trạng thái:</label>
       <select id="filterStatus" onchange="renderListMode()">
         <option value="all">Tất cả</option>
         <option value="unknown">Chưa thuộc</option>
         <option value="known">Đã thuộc</option>
         <option value="review">Cần ôn lại</option>
       </select>
-      <button class="mode-btn" onclick="resetTopicProgress()" style="margin-left:auto;background:var(--coral);color:var(--paper);">🔄 Reset chủ đề</button>
+      <button class="mode-btn" onclick="resetTopicProgress()" style="margin-left:auto;background:var(--coral);color:var(--paper);">Đặt lại tiến độ chủ đề</button>
     </div>
 
     <!-- FLASHCARD -->
@@ -387,11 +387,11 @@
         </div>
       </div>
       <div class="flashcard-container">
-        <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Lật thẻ từ" onclick="flipCard()">
           <div class="card-front">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">
               <div class="card-pos" id="cardPos">noun</div>
-              <span class="tier-badge" id="cardTier">🌱 Foundation</span>
+              <span class="tier-badge" id="cardTier">Cơ bản</span>
             </div>
             <div class="card-word" id="cardWord">example</div>
             <div class="card-ipa" id="cardIpa">/ɪɡˈzɑːmpl/</div>
@@ -401,16 +401,16 @@
               <div class="card-word" id="cardWordBack">example</div>
               <div class="card-vi" id="cardVi">ví dụ</div>
               <div class="card-section">
-                <div class="card-section-label">📝 Example</div>
+                <div class="card-section-label">Ví dụ</div>
                 <div class="card-example" id="cardExample">This is an example sentence.</div>
               </div>
               <div class="card-section">
-                <div class="card-section-label">🔗 Collocations</div>
+                <div class="card-section-label">Cụm từ đi cùng</div>
                 <div class="card-coll" id="cardColl">give an example, follow an example</div>
               </div>
             </div>
           </div>
-          <div class="card-hint">Click để lật thẻ</div>
+          <div class="card-hint">Chạm hoặc nhấn Enter để lật thẻ</div>
         </div>
         <div class="card-controls">
           <button class="card-btn btn-prev" onclick="prevCard()">← Trước</button>
@@ -468,6 +468,10 @@ function renderTopicList(){
   const grid = document.getElementById('topicGrid');
   const status = getStatus();
   
+  const entries = TOPIC_ORDER.flatMap(t => VOCAB_DATA[t].words);
+  document.getElementById('topicCount').textContent = TOPIC_ORDER.length;
+  document.getElementById('foundationCount').textContent = entries.filter(w=>w.tier==='foundation').length;
+  document.getElementById('intermediateCount').textContent = entries.filter(w=>w.tier==='intermediate').length;
   let totalKnown = 0, totalReview = 0;
   TOPIC_ORDER.forEach(t=>{
     const s = status[t]||{};
@@ -566,10 +570,10 @@ function renderFlashcard(){
   // Set tier badge
   const tierEl = document.getElementById('cardTier');
   if(word.tier === 'foundation'){
-    tierEl.textContent = '🌱 Foundation';
+    tierEl.textContent = 'Cơ bản';
     tierEl.className = 'tier-badge tier-foundation';
   } else {
-    tierEl.textContent = '🔥 Intermediate';
+    tierEl.textContent = 'Mở rộng';
     tierEl.className = 'tier-badge tier-intermediate';
   }
   
@@ -644,7 +648,7 @@ function renderListMode(){
           <span class="word-row-word">${w.w}</span>
           <span class="word-row-ipa">${w.ipa}</span>
           <span class="word-row-pos">${w.pos}</span>
-          <span class="tier-badge tier-${w.tier}">${w.tier==='foundation'?'🌱 Foundation':'🔥 Intermediate'}</span>
+          <span class="tier-badge tier-${w.tier}">${w.tier==='foundation'?'Cơ bản':'Mở rộng'}</span>
         </div>
         <div class="word-row-vi">${w.vi}</div>
         <div class="word-row-ex">📝 ${w.ex}</div>
@@ -770,7 +774,7 @@ function showQuizResult(){
 document.addEventListener('keydown',(e)=>{
   if(!document.getElementById('studyView').classList.contains('active')) return;
   if(currentMode!=='flashcard') return;
-  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+  if(e.target.closest('button,input,select,textarea,a,[contenteditable],.topic-card')) return;
   
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flipCard(); }
   else if(e.key==='ArrowRight') nextCard();

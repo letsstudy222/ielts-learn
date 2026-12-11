@@ -1,7 +1,42 @@
-# IELTS Reading Lab v0.5.0 RC30 — Beta / ứng viên nghiệm thu
+# IELTS Reading Lab v0.5.0 RC35 — Beta / cải tiến giao diện
+
+## RC35 — Kiểm định tổng thể UI/UX (2026-12-09)
+- Nền RC34; giữ nguyên 36 bài đọc gốc, 475 câu hỏi, 105 bài bổ trợ, 120 thẻ SRS, 7 đề/12 phiên bản, tất cả JS độc lập, khóa và schema lưu trữ. Không thêm backend, font hoặc chi phí.
+- Kho từ vựng cũ: sửa bộ đếm tĩnh sai (10 chủ đề/300 từ) thành số liệu từ VOCAB_DATA (19 chủ đề, 760 cơ bản + 760 mở rộng); bỏ gắn band chưa hiệu chỉnh, ghi rõ kho tham khảo; Việt hóa thao tác, nhãn bộ lọc, ví dụ/cụm từ. Thẻ từ có thể lấy nét và lật bằng Enter; không chặn hành vi Enter/Space của nút hoặc link đang có nét. Không thay đổi nội dung hoặc trạng thái từng từ.
+- Hai kho cũ: bỏ hình trang trí thừa, đồng bộ thống kê, chữ và nút; nút thẻ từ chia 2 cột ở màn hình hẹp. Logic: thu gọn giải thích 3 đáp án, vẫn mở được; tăng khoảng chạm nhãn lựa chọn và checklist. Tài liệu cá nhân: Việt hóa tên Kế hoạch học.
+- Kết quả: 28/28 Node; 30/30 bộ Chromium/smoke cũ + 1 bộ visual/legacy mới, tổng 59/59. 56/56 kiểm tra mở trang (14 trang × 320/390/768/1280px), không tràn ngang hoặc uncaught page error; font-family tính toán của các tiêu đề hiển thị thống nhất system-ui. 28 ảnh mở trang và 2 ảnh thẻ từ ở 390/1280px. Kiểm tra số liệu, Enter lật thẻ và kích hoạt nút, danh sách/quiz, bố cục thẻ/danh sách 4 chiều rộng. Kiểm thử nạp trực tiếp HTML/CSS/JS và localStorage mô phỏng; không phải kiểm thử live origin hoặc thiết bị thật. Không chứng nhận WCAG, không xác minh font glyph theo từng OS, audio, độ tương phản toàn bộ trạng thái, screen reader, hiệu năng mạng, chất lượng nội dung độc lập.
+- Đủ điều kiện bàn giao nghiệm thu RC35. Người dùng sao lưu, upload bản Deploy vào GitHub Pages hiện có rồi thực hiện A01–A12 + kiểm tra UI. Chưa Stable; không tự cập nhật repo. Không tạo phiên bản tiếp nếu không có lỗi hoặc yêu cầu mới.
+
+## RC34 — Thi thử và tiến độ (2026-12-08)
+- Nền RC33. Thi thử: tóm tắt 3 bài/40 câu/60 phút; hướng dẫn và giải thích phiên bản mở theo nhu cầu. Thanh thời gian, tiến độ số câu đã trả lời; bảng 40 câu mặc định thu gọn mọi chiều rộng, mở khi cần, tự đóng khi chuyển câu; nhãn hỗ trợ tiếp cận có trạng thái đã trả lời/đánh dấu, ký hiệu ✓/! ngoài màu. Nhắc số câu đã trả lời trước xác nhận nộp. Hai vùng đọc/câu hỏi trên desktop đủ rộng/cao; một cột ở màn hình hẹp/thấp. Sửa che khuất tiêu đề khi chuyển bài bằng scroll-padding và đưa vùng đọc về đầu khi bấm Bài đọc.
+- Chữa đề: kết quả từng bài đọc, số câu sai/bỏ trống; chia câu trả lời của người học, đáp án, bằng chứng (hoặc ngữ cảnh liên quan khi thiếu thông tin), lý do, diễn đạt tương đương và đọc lại. Giữ chấm nhóm multi, lịch sử chỉ đọc, bản dịch, nguồn, bộ lọc và ôn câu sai.
+- Tiến độ: nhiệm vụ hôm nay lên đầu, liên kết nhảy đến luyện đọc/đề xác thực/thi thử/bổ trợ; đưa ưu tiên kỹ năng trước bảng chi tiết; Việt hóa nhãn; hiển thị lần thi thử gần nhất (không dự đoán band). Giữ nguyên dữ liệu, thuật toán, các khóa lưu trữ và schema sao lưu; không thêm font/API/backend hoặc chi phí. Không triển khai GitHub.
+- Kiểm thử: 28/28 Node; 12/30 bộ Chromium/smoke đạt trong đợt RC34, 18 chưa chạy lại. Test mới ở 320/390/768/1280px: tiến độ 0→1/40, nhãn trạng thái, điều hướng bài/câu, tiêu đề không bị toolbar che, kết quả theo bài, 40 lời giải, lọc câu sai, dashboard chỉ đọc. Ảnh chụp intro/exam/numbers/review/performance ở 390/1280px. Kiểm thử Chrome nạp trực tiếp tài nguyên + localStorage mô phỏng, không phải nghiệm thu Pages/thiết bị thật, âm thanh hay screen reader. Audit tài nguyên nội bộ đạt.
+- Tiếp RC35: rà soát ảnh giao diện các module còn lại, kiểm thử trạng thái tương tác và hồi quy đầy đủ; sau đó nghiệm thu bản mới trên GitHub Pages, chưa gắn Stable. Không mở rộng ngân hàng đề.
+
+
+## RC33 — Chữa bài, phân tích câu và ôn từ (2026-12-08)
+- Nền RC32. Luyện đọc: 195 câu giữ nguyên, lời giải tách câu hỏi gốc, câu trả lời và đáp án, bằng chứng/ngữ cảnh (phân biệt NOT GIVEN), lý do và phần diễn đạt tương đương có thể mở. Bản dịch đối chiếu từng đoạn Anh–Việt, từ vựng chia theo mục. Giữ điều hướng đến bằng chứng, lọc câu sai và liên kết sang sổ câu sai.
+- Phân tích câu dài: 51 bài giữ nguyên; thứ tự nghĩa cả câu → từng cụm → điểm cần nhớ. Chế độ học cấu trúc thực sự đặt phần phân tích trước câu hỏi; chế độ tự kiểm tra giữ phân tích ẩn đến khi trả lời. Hiển thị lựa chọn của người học và lý do từng phương án.
+- Ôn từ vựng: giữ 120 thẻ/111 từ-cụm, 110/111 mục có nguồn đối chiếu IPA theo phạm vi đã công bố. Thu gọn nguồn và lưu ý IPA, giữ liên kết/chú thích; thanh tiến độ phiên ôn (số thẻ đã đi qua, kể cả bỏ qua, không phải số từ thuộc). Đưa nút tự đánh giá ngay sau nghĩa/lịch ôn, ví dụ và cụm từ phía dưới. Lấy nét vào nghĩa khi mở; phần nguồn tự đóng khi sang thẻ. Sổ câu sai thêm câu vừa trả lời, tiêu đề lý do, thu gọn paraphrase, giữ lịch sử và ghi chú.
+- Không thay đổi dữ liệu nội dung, các mã ID, công thức chấm điểm, lịch SRS, khóa lưu trữ, schema sao lưu hoặc thêm dịch vụ. Chỉ sửa HTML/CSS/JS trình bày. Giữ mặc định chữa tất cả câu; lọc câu sai tự chọn. Không cập nhật GitHub. Chi phí mới 0.
+- Kiểm thử: 28/28 Node đạt trên bản cuối. 11/29 bộ Chromium/smoke có kết quả PASS trong đợt RC33 (workspace, library, deep, notebook, context vocab, review-workspace mới, notebook-conflict, learning-flow, UX, beta, smoke); 18 chưa chạy lại. Test mới kiểm tra 4 chiều rộng 320/390/768/1280, bài chữa, lọc, bản dịch, chuyển sang sổ câu sai, thứ tự phân tích, mở nguồn IPA, tiến độ ôn và reset; ảnh chụp 390/1280. Test từ vựng mở details IPA trước khi kiểm tra toàn bộ 120 thẻ. Sau chỉnh vị trí nút ôn, chạy lại test từ vựng và test mới đều đạt. Audit assets 14 trang và hai projection fresh đạt. Không tuyên bố toàn bộ 29 bộ browser đã đạt.
+- Hạn chế: kiểm thử HTML/CSS/JS nạp trực tiếp và localStorage mô phỏng; chưa nghiệm thu Pages, font trên thiết bị thật, âm thanh, screen reader, bảo mật sâu; chưa kiểm định độc lập nội dung. Không đổi phạm vi audit cũ. Tiếp RC34: cải thiện thi thử và báo cáo tiến độ, kiểm tra trạng thái trong quá trình thi, chữa đề và lịch sử; tiếp theo nghiệm thu hình ảnh và thực tế. Không mở rộng ngân hàng đề.
+
+
+## RC32 — Kế hoạch học và Luyện đọc (2026-12-08)
+- Nền RC31. Đưa nhiệm vụ hôm nay lên đầu, nút Bắt đầu, các thống kê cần thiết; giữ thời lượng học hiện diện. Thu gọn lịch tuần và các biểu mẫu/điểm yếu/nhật ký/ôn thủ công, mở liên kết sâu đúng phần, giữ bản nháp khi thu gọn. Cảnh báo lưu trữ nằm ngoài vùng thu gọn.
+- Luyện đọc: tên chủ đề, loại câu và độ khó bằng tiếng Việt; giữ nguyên câu hỏi tiếng Anh. Tự thu danh sách khi mở bài, có nút mở lại; bài đọc sticky desktop từ 1000px và đủ chiều cao, mobile một cột; tiến độ trả lời, nút chữa bài; không thay đổi nội dung, chấm điểm, mã thẻ, lịch ôn hay schema dữ liệu. Chỉ đổi JS trình bày, không đổi thuật toán đề xuất.
+- Nguồn thiết kế: https://www.nngroup.com/articles/progressive-disclosure/ ; https://design-system.service.gov.uk/components/accordion/ . Không thêm dịch vụ/nguồn tải bắt buộc.
+- Kiểm thử: 28/28 Node. 21/28 bộ browser/smoke có dòng PASS; gồm bài kiểm thử mới ở 320/390/768/1280px: mở chi tiết và liên kết sâu, giữ bản nháp, mở bài và bộ đếm, nộp/chữa bài, evidence jump, reset; kiểm tra ảnh chụp ở 390/1280px. Lượt hồi quy mở rộng bị ngắt; không tuyên bố đạt toàn bộ. Test cũ điều chỉnh để mở phần thu gọn theo UI mới. Môi trường dùng HTML/CSS/JS nạp trực tiếp và localStorage mô phỏng, không thay thế nghiệm thu GitHub Pages, lưu thật, font trên thiết bị thật hoặc kiểm tra toàn diện WCAG.
+- Công việc tiếp theo RC33: cải thiện chữa bài, bằng chứng, bản dịch, phân tích câu và ôn từ. Sau đó RC34 thi thử và tiến độ; đánh giá hình ảnh và nghiệm thu, không mở rộng đề.
+
 Bản Beta có thể sử dụng để luyện kỹ năng. Mục tiêu Reading 7.5–8.0; đề mô phỏng không phải đề IELTS xác thực.
 
-## RC30 — Bản ứng viên nghiệm thu
+## RC31 — Thiết kế lại giao diện, đợt 1
+Trang chủ và hệ thống thiết kế 14 trang đã cập nhật. Xem UI_UX_REVIEW.md, PROJECT_STATUS.md và TEST_REPORT.md. Không phải Stable; giữ cùng đường dẫn để bảo toàn tiến độ.
+
+## RC30 — Kết quả kiểm thử lịch sử
 Bắt đầu bằng `RELEASE_ACCEPTANCE.md` (12 kiểm tra thực tế). Đã đạt 28/28 Node.js và 27/27 Chromium/smoke test (tài nguyên nạp trực tiếp, lưu trữ mô phỏng). Chưa phát hành Stable; cần nghiệm thu website thật. Nội dung hiện tại: 15 bài Practice / 195 câu, 7 Mock độc lập / 12 phiên bản, 120 thẻ SRS; 40 bộ Reading cũ tách riêng (38 tham khảo, 2 khóa). Các mục ghi phiên bản cũ bên dưới là lịch sử phát triển, không phải số liệu hiện hành.
 
 ## Triển khai (nếu muốn thử)
